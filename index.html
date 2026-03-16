@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="五车堰瞎子麻将">
+    <title>五车堰瞎子麻将</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="start-screen" class="start-screen">
+        <h1 class="start-screen__title">五车堰瞎子麻将</h1>
+
+        <div class="start-screen__dragon-config">
+            <label for="dragon-value-input" class="dragon-config__label">1龙=</label>
+            <input type="number" id="dragon-value-input" class="dragon-config__input" value="5" min="1" max="999" aria-label="设置一龙的金额">
+            <span class="dragon-config__unit">元</span>
+        </div>
+
+        <div class="start-screen__buttons">
+            <button id="btn-difficulty-easy" class="difficulty-btn difficulty-btn--easy" data-difficulty="easy" aria-label="简单难度">
+                简单
+            </button>
+            <button id="btn-difficulty-hard" class="difficulty-btn difficulty-btn--hard" data-difficulty="hard" aria-label="困难难度">
+                困难
+            </button>
+            <button id="btn-difficulty-random" class="difficulty-btn difficulty-btn--random" data-difficulty="random" aria-label="随机难度">
+                随机
+            </button>
+        </div>
+    </div>
+
+    <main id="game-container" class="game-container hidden" aria-label="麻将牌桌">
+        <button id="exit-game-btn" class="exit-game-btn" aria-label="退出游戏">退出游戏</button>
+        <section id="top-player" class="player-area top" data-player="top">
+            <header id="top-player-info" class="player-info"></header>
+            <div id="top-player-hand" class="hand-zone"></div>
+            <div id="top-player-melds" class="meld-zone"></div>
+        </section>
+
+        <section id="left-player" class="player-area left" data-player="left">
+            <header id="left-player-info" class="player-info"></header>
+            <div id="left-player-hand" class="hand-zone"></div>
+            <div id="left-player-melds" class="meld-zone"></div>
+        </section>
+
+        <section id="center-area" class="center-area">
+            <div id="left-corner-info" class="left-corner-info">
+                <div class="left-corner-info__label">龙</div>
+                <div id="dice-display" class="left-corner-info__dice"></div>
+                <div id="dragon-value-display" class="left-corner-info__value"></div>
+            </div>
+
+            <div id="table-status" class="table-status"></div>
+
+            <div id="dragon-zone" class="dragon-zone">
+                <div id="revealed-tile-slot" class="tile-slot" data-slot="revealed">
+                    <span class="slot-label">翻牌</span>
+                </div>
+                <div id="dragon-tile-slot" class="tile-slot" data-slot="dragon">
+                    <span class="slot-label">龙牌</span>
+                </div>
+            </div>
+
+            <div id="dice-zone" class="dice-zone" role="button" tabindex="0" aria-label="掷骰子区"></div>
+            <div id="wall-zone" class="wall-zone"></div>
+            <div id="turn-indicator" class="turn-indicator"></div>
+
+            <div id="river-top" class="river-zone top" data-river="top"></div>
+            <div id="river-left" class="river-zone left" data-river="left"></div>
+            <div id="river-right" class="river-zone right" data-river="right"></div>
+            <div id="river-bottom" class="river-zone bottom" data-river="bottom"></div>
+        </section>
+
+        <section id="right-player" class="player-area right" data-player="right">
+            <header id="right-player-info" class="player-info"></header>
+            <div id="right-player-hand" class="hand-zone"></div>
+            <div id="right-player-melds" class="meld-zone"></div>
+        </section>
+
+        <section id="bottom-player" class="player-area bottom" data-player="bottom">
+            <header id="bottom-player-info" class="player-info"></header>
+            <div id="bottom-player-hand" class="hand-zone"></div>
+            <div id="bottom-player-melds" class="meld-zone"></div>
+            <div id="action-buttons" class="action-buttons" aria-label="操作按钮区"></div>
+        </section>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div id="modal-content" class="modal-content"></div>
+    </div>
+
+    <script src="js/model/Tile.js"></script>
+    <script src="js/model/Player.js"></script>
+    <script src="js/model/GameState.js"></script>
+    <script src="js/utils/shuffle.js"></script>
+    <script src="js/rules/WinChecker.js"></script>
+    <script src="js/rules/RuleEngine.js"></script>
+    <script src="js/engine/StateMachine.js"></script>
+    <script src="js/engine/ActionResolver.js"></script>
+    <script src="js/core/GameEngine.js"></script>
+    <script src="js/core/GameController.js"></script>
+    <script src="js/ai/AIPlayer.js"></script>
+    <script src="js/ui/TileRenderer.js"></script>
+    <script src="js/ui/BoardRenderer.js"></script>
+    <script src="js/ui/AnimationManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
